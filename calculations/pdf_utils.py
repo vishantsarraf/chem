@@ -50,7 +50,8 @@ def get_standard_styles():
 def add_pdf_header(elements, slug, date_str, name, reg_no, title_style, normal_style, header_style=None, subheader_style=None):
     title = get_experiment_title(slug)
     
-    logo_path = os.path.join(os.path.dirname(__file__), '..', 'static', 'logo.png')
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    logo_path = os.path.join(base_dir, 'static', 'logo.png')
     
     if header_style and subheader_style:
         if os.path.exists(logo_path):
